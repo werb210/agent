@@ -1,3 +1,4 @@
+import "./startup/openaiMigration.js"; // OPENAI_MODEL_MIGRATION_v1 - must stay the first import
 import { startServer } from "./server.js";
 import fs from "fs";
 import { fileURLToPath } from "url";
