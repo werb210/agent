@@ -1,7 +1,8 @@
 // MAYA_STAFF_SEND_SMS - AGENT_v784_SMS_DRAFT_ONLY: the tool only creates a draft on BF-Server.
 // The staff member sends it by pressing Send in the Maya panel; the model can never send.
 import { callBFServer } from "../../integrations/bfServerClient.js";
-export const SMS_DRAFT_REPLY = "Draft ready - press Send in the Maya panel to send it. It has NOT been sent.";
+// AGENT_MAYA_VOICE_v1 (Todd 2026-12-29) - a spoken "yes" now sends it too (pending.confirm -> /staff/sms-confirm).
+export const SMS_DRAFT_REPLY = "Draft ready - say yes to send it, or press Send in the Maya panel. It has NOT been sent.";
 export type CommSendSmsArgs = { contact_id?: string; to?: string; body: string; session_id?: string; staff_user_id?: string };
 export type CommSendSmsResult = { ok: boolean; pending?: boolean; pendingId?: string; preview?: unknown; message?: string; error?: string };
 type DraftResponse = { pending?: unknown; pendingId?: unknown; preview?: unknown; error?: unknown };
@@ -25,12 +26,17 @@ export async function commSendSms(args: CommSendSmsArgs): Promise<CommSendSmsRes
       const error = r && typeof r === "object" && typeof r.error === "string" ? r.error : "sms_draft_failed";
       return { ok: false, error, message: "The SMS draft could not be created. Nothing was sent." };
     }
+    const pendingId = typeof r.pendingId === "string" ? r.pendingId : undefined;
+    const p = (r.preview && typeof r.preview === "object" ? r.preview : {}) as { to?: unknown; body?: unknown };
+    const previewText = `Text ${typeof p.to === "string" ? p.to : "the contact"}: "${typeof p.body === "string" ? p.body : body}". ${SMS_DRAFT_REPLY}`;
     return {
       ok: true,
       pending: true,
-      pendingId: typeof r.pendingId === "string" ? r.pendingId : undefined,
+      pendingId,
       preview: r.preview,
       message: SMS_DRAFT_REPLY,
+      // AGENT_MAYA_VOICE_v1 - kept by dispatchTool so a spoken yes can send it.
+      ...(pendingId ? { __pending: { kind: "comm.send_sms" as const, path: "/api/maya/staff/sms-confirm", payload: { staff_user_id: staffUserId }, token: pendingId, tokenField: "pending_action_id" as const, preview: previewText } } : {}),
     };
   } catch {
     return { ok: false, error: "sms_draft_failed", message: "The SMS draft could not be created. Nothing was sent." };
@@ -41,7 +47,7 @@ export const COMM_SEND_SMS_TOOL_DESCRIPTOR = {
   function: {
     name: "comm.send_sms",
     description:
-      "Prepare an SMS to a contact as a DRAFT. This never sends: the staff member must press Send in the Maya panel. After calling it, reply exactly: \"" + SMS_DRAFT_REPLY + "\" If it fails, say the draft could not be created. Put the message in 'body' and the recipient in contact_id (preferred) or to.",
+      "Prepare an SMS to a contact as a DRAFT. This never sends by itself: read the draft back and ask the staff member to say yes (or press Send in the Maya panel). After calling it, read the preview and say: \"" + SMS_DRAFT_REPLY + "\" If it fails, say the draft could not be created. Put the message in 'body' and the recipient in contact_id (preferred) or to.",
     parameters: {
       type: "object",
       properties: {

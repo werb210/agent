@@ -196,6 +196,7 @@ describe("AGENT_BLOCK_v5 - toolRegistry", () => {
       "ads.visitors",
       "application.checklist", // MAYA_v817
       "application.find_mine",
+      "application.move_stage", // AGENT_MAYA_VOICE_v1
       "application.my_status",
       "application.next_step",
       "application.open_newest",
@@ -209,6 +210,8 @@ describe("AGENT_BLOCK_v5 - toolRegistry", () => {
       "apply.start_url",
       "automations.overview",
       "banking.summary",
+      "bi.add_note", // AGENT_MAYA_VOICE_v1
+      "bi.find",
       "book.callback",
       "call.initiate",
       "call.triage",

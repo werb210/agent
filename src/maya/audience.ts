@@ -65,6 +65,9 @@ export const TOOLS_BY_AUDIENCE: Readonly<Record<MayaAudience, ReadonlyArray<stri
     "application.summary",
     "comm.draft_email",
     "comm.send_sms",
+    "application.move_stage", // AGENT_MAYA_VOICE_v1
+    "bi.find",
+    "bi.add_note",
     "call.initiate",
     "maya.audit",
     "application.open_newest",
