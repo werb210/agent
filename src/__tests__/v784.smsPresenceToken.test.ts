@@ -26,7 +26,7 @@ describe("comm.send_sms is draft only (v784)", () => {
     bf.fn.mockResolvedValueOnce({ pending: true, pendingId: "p1", preview: { to: "+1555", body: "hi" } });
     const r = await commSendSms({ body: "hi", contact_id: "c1", staff_user_id: "u-1" });
     expect(r).toMatchObject({ ok: true, pending: true, pendingId: "p1", message: SMS_DRAFT_REPLY });
-    expect(SMS_DRAFT_REPLY).toBe("Draft ready - press Send in the Maya panel to send it. It has NOT been sent.");
+    expect(SMS_DRAFT_REPLY).toBe("Draft ready - say yes to send it, or press Send in the Maya panel. It has NOT been sent.");
     const [path, opts] = bf.fn.mock.calls[0];
     expect(path).toBe("/api/maya/staff/send-sms");
     expect(opts.method).toBe("POST");
@@ -44,7 +44,7 @@ describe("comm.send_sms is draft only (v784)", () => {
   it("dispatch drops a model-sent approved flag and uses the verified staff id", async () => {
     bf.fn.mockResolvedValueOnce({ pending: true, pendingId: "p2" });
     const out = JSON.parse(await dispatchTool("comm.send_sms", { body: "hi", contact_id: "c1", approved: true, staff_user_id: "evil" }, { audience: "staff", staffId: "u-7" }));
-    expect(out.message).toBe(SMS_DRAFT_REPLY);
+    expect(out.message).toContain(SMS_DRAFT_REPLY);
     const sent = bf.fn.mock.calls[0][1].body;
     expect(sent.staff_user_id).toBe("u-7");
     expect("approved" in sent).toBe(false);

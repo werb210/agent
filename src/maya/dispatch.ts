@@ -224,6 +224,8 @@ function handlePreview(result: ToolResult, ctx: DispatchContext): unknown {
     requestId: String(ctx.requestId ?? ""),
     createdAt: Date.now(),
   });
+  // AGENT_MAYA_VOICE_v1 - without a session an SMS draft still waits for the Send button in the Maya panel.
+  if (!stored && draft.kind === "comm.send_sms") return { ok: true, pending: true, message: draft.preview };
   if (!stored) return { ok: false, error: "session_required", summary: "This change needs a chat session so it can be confirmed; nothing was changed." };
   return {
     ok: true,

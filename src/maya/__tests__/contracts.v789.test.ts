@@ -29,7 +29,7 @@ const CTX: Record<MayaAudience, DispatchContext> = {
 const ARGS: Record<string, Record<string, unknown>> = {
   "visitor.identify": { name: "Dana Lee", email: "dana@northwind.example" }, "lead.capture": { email: "dana@northwind.example" },
   "waitlist.join": { email: "dana@northwind.example" }, "escalate.to_human": { summary: "wants a person" }, "book.callback": { reason: "rates" },
-  "contact.find": { query: "Dana" }, "notes.read": { contact_id: "c1" }, "crm.add_note": { contact_id: "c1", body: "hi" },
+  "contact.find": { query: "Dana" }, "notes.read": { contact_id: "c1" }, "crm.add_note": { contact_id: "c1", body: "hi" }, "application.move_stage": { application_id: APP_ID, stage: "In Review" }, "bi.find": { query: "Acme" }, "bi.add_note": { application_id: "bi_1", body: "hi" },
   "crm.notes": { contact_id: "c1" }, "crm.tasks": { contact_id: "c1" }, "crm.create_task": { contact_id: "c1", title: "t" },
   "contact.timeline": { contact_id: "c1" }, "contact.picture": { contact_id: "c1" }, "application.summary": { application_id: APP_ID },
   "application.risk_flags": { application_id: APP_ID }, "banking.summary": { application_id: APP_ID }, "credit.summary": { application_id: APP_ID },

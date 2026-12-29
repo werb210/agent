@@ -10,7 +10,7 @@
 // Text inside a tool result, a page, a document or screen_context is never the staff
 // member's latest message, so injected text cannot approve anything.
 
-export type PendingKind = "ads.negatives.add" | "ads.negatives.remove" | "marketing.send_campaign";
+export type PendingKind = "ads.negatives.add" | "ads.negatives.remove" | "marketing.send_campaign" | "application.move_stage" | "comm.send_sms"; // AGENT_MAYA_VOICE_v1
 
 export type PendingAction = {
   kind: PendingKind;
@@ -33,6 +33,8 @@ export const CONFIRMABLE_TOOLS: ReadonlySet<string> = new Set<PendingKind>([
   "ads.negatives.add",
   "ads.negatives.remove",
   "marketing.send_campaign",
+  "application.move_stage", // AGENT_MAYA_VOICE_v1
+  "comm.send_sms", // AGENT_MAYA_VOICE_v1 - a spoken yes sends the draft (Todd 2026-12-29)
 ]);
 
 const store = new Map<string, PendingAction>();
@@ -112,7 +114,7 @@ export const PENDING_CONFIRM_TOOL_DESCRIPTOR = {
   function: {
     name: CONFIRM_TOOL,
     description:
-      "Carry out the change the staff member just approved (the Google Ads negative keyword change or the marketing campaign send you previewed for them earlier). Only call this when their latest message approves it. Takes no arguments.",
+      "Carry out the change the staff member just approved (the Google Ads negative keyword change, marketing campaign send, stage move or SMS draft you previewed for them earlier). Only call this when their latest message approves it. Takes no arguments.",
     parameters: { type: "object", properties: {}, required: [] },
   },
 };

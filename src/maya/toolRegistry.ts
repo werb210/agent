@@ -84,6 +84,7 @@ import {
   adsNegativesAdd, ADS_NEGATIVES_ADD_TOOL_DESCRIPTOR,
   adsNegativesRemove, ADS_NEGATIVES_REMOVE_TOOL_DESCRIPTOR,
 } from "./tools/staffAdsTools.js";
+import { applicationMoveStage, APPLICATION_MOVE_STAGE_TOOL_DESCRIPTOR, biFind, BI_FIND_TOOL_DESCRIPTOR, biAddNote, BI_ADD_NOTE_TOOL_DESCRIPTOR } from "./tools/voiceTools.js"; // AGENT_MAYA_VOICE_v1
 import { CONFIRM_TOOL, PENDING_CONFIRM_TOOL_DESCRIPTOR } from "./pendingActions.js";
 // MAYA_v817 - the client portal's own to-do list (forms + documents) and form field help.
 import { applicationChecklist, APPLICATION_CHECKLIST_TOOL_DESCRIPTOR, formsFieldHelp, FORMS_FIELD_HELP_TOOL_DESCRIPTOR } from "./tools/clientChecklistTools.js";
@@ -176,6 +177,9 @@ export const TOOL_REGISTRY: Readonly<Record<string, ToolEntry>> = {
   "ads.negatives.remove": { descriptor: ADS_NEGATIVES_REMOVE_TOOL_DESCRIPTOR, run: (a) => adsNegativesRemove(a) },
   "application.checklist": { descriptor: APPLICATION_CHECKLIST_TOOL_DESCRIPTOR, run: (a) => applicationChecklist(a) }, // MAYA_v817 - forms + documents as the portal shows them
   "forms.field_help": { descriptor: FORMS_FIELD_HELP_TOOL_DESCRIPTOR, run: (a) => formsFieldHelp(a) }, // MAYA_v817 - explain the three client forms' fields
+  "application.move_stage": { descriptor: APPLICATION_MOVE_STAGE_TOOL_DESCRIPTOR, run: (a) => applicationMoveStage(a) }, // AGENT_MAYA_VOICE_v1
+  "bi.find": { descriptor: BI_FIND_TOOL_DESCRIPTOR, run: (a) => biFind(a) },
+  "bi.add_note": { descriptor: BI_ADD_NOTE_TOOL_DESCRIPTOR, run: (a) => biAddNote(a) },
   // AGENT_v789_PENDING_ACTIONS - dispatchTool runs this itself, against the session's stored token.
   [CONFIRM_TOOL]: { descriptor: PENDING_CONFIRM_TOOL_DESCRIPTOR, run: async () => ({ ok: false, error: "dispatch_only" }) },
 };

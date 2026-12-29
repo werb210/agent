@@ -116,6 +116,11 @@ export const BF_SERVER_FIXTURES: Record<string, unknown> = {
   "/api/maya/staff/referrers-overview": { ok: true, referrers: [{ name: "Prairie Accounting", referrals: 3 }] },
   "/api/maya/staff/risk-flags": { ok: true, flags: [{ kind: "missing_docs", detail: "void_cheque" }] },
   "/api/maya/staff/send-sms": { pending: true, pendingId: "sms_1", preview: { to: "+17805550111", body: "Hi Dana" } },
+  // AGENT_MAYA_VOICE_v1 - BF-Server BF_SERVER_MAYA_VOICE_v1 shapes.
+  "/api/maya/staff/sms-confirm": { ok: true, sent: true, to: "+17805550111" },
+  "/api/maya/staff/move-stage": { ok: true, preview: true, pending_action_id: "pa_1", summary: "Move Northwind Ltd from Received to In Review? Say yes to go ahead.", expires_in_minutes: 15 },
+  "/api/maya/staff/bi-find": { ok: true, hits: [{ kind: "application", id: "bi_1", label: "Acme PGI", stage: "under_review", updated_at: null }] },
+  "/api/maya/staff/bi-add-note": { ok: true, id: "bn_1" },
   "/api/maya/staff/todo-status": { ok: true, application_id: APP_ID, todo: ["Upload void cheque", "Sign the application"] },
   "/api/maya/staff/underwriting-summary": { ok: true, completeness: 0.67, blockers: ["void_cheque missing"], strengths: ["6 years in business"] },
   "/api/maya/staff/ads-performance": { ok: true, days: 30, spend: 4210.55, clicks: 812, conversions: 9, campaigns: [{ name: "Search - Business Loans", spend: 3100.2 }] },
